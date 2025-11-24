@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAccount } from 'wagmi';
 import Header from '@/components/Header';
 import WalletConnect from '@/components/WalletConnect';
@@ -9,12 +9,20 @@ import CreateStrategy from '@/components/CreateStrategy';
 import StrategyList from '@/components/StrategyList';
 import TradeHistory from '@/components/TradeHistory';
 import Analytics from '@/components/Analytics';
+import AppInsights from '@/components/AppInsights';
+import { analytics } from '@/lib/analytics';
 
-type Tab = 'dashboard' | 'strategies' | 'create' | 'history' | 'analytics';
+type Tab = 'dashboard' | 'strategies' | 'create' | 'history' | 'analytics' | 'insights';
 
 export default function Home() {
   const { isConnected } = useAccount();
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
+
+  useEffect(() => {
+    if (analytics) {
+      analytics.trackPageView(activeTab);
+    }
+  }, [activeTab]);
 
   if (!isConnected) {
     return (
@@ -122,6 +130,16 @@ export default function Home() {
             >
               Analytics
             </button>
+            <button
+              onClick={() => setActiveTab('insights')}
+              className={`py-4 px-2 border-b-2 font-medium text-sm ${
+                activeTab === 'insights'
+                  ? 'border-blue-500 text-blue-500'
+                  : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300'
+              }`}
+            >
+              App Insights
+            </button>
           </div>
         </div>
       </nav>
@@ -132,6 +150,7 @@ export default function Home() {
         {activeTab === 'create' && <CreateStrategy />}
         {activeTab === 'history' && <TradeHistory />}
         {activeTab === 'analytics' && <Analytics />}
+        {activeTab === 'insights' && <AppInsights />}
       </main>
     </div>
   );
