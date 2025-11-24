@@ -1,8 +1,16 @@
 'use client';
 
+import { useEffect } from 'react';
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { analytics } from '@/lib/analytics';
 
 export default function Analytics() {
+  useEffect(() => {
+    if (analytics) {
+      analytics.trackAction('view_analytics_page');
+    }
+  }, []);
+
   const performanceData = [
     { date: '2024-01-01', profit: 0 },
     { date: '2024-01-08', profit: 120 },

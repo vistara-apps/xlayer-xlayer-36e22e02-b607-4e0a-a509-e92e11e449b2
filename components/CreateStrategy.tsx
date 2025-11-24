@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { POPULAR_TOKENS, DEFAULT_SLIPPAGE, DEFAULT_PRIORITY_FEE } from '@/lib/constants';
 import { TokenInfo } from '@/lib/types';
+import { analytics } from '@/lib/analytics';
 
 export default function CreateStrategy() {
   const [tokenIn, setTokenIn] = useState<TokenInfo>(POPULAR_TOKENS[0]);
@@ -13,8 +14,21 @@ export default function CreateStrategy() {
   const [takeProfit, setTakeProfit] = useState('5');
   const [stopLoss, setStopLoss] = useState('3');
 
+  useEffect(() => {
+    if (analytics) {
+      analytics.trackAction('view_create_strategy');
+    }
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (analytics) {
+      analytics.trackAction('create_strategy', {
+        tokenIn: tokenIn.symbol,
+        tokenOut: tokenOut.symbol,
+        amount,
+      });
+    }
     console.log('Creating strategy:', {
       tokenIn,
       tokenOut,

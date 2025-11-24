@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useAccount, useBalance } from 'wagmi';
 import { formatEther } from 'viem';
 import { 
@@ -8,10 +9,17 @@ import {
   CheckCircleIcon,
   CurrencyDollarIcon 
 } from '@heroicons/react/24/outline';
+import { analytics } from '@/lib/analytics';
 
 export default function Dashboard() {
   const { address } = useAccount();
   const { data: balance } = useBalance({ address });
+
+  useEffect(() => {
+    if (analytics) {
+      analytics.trackAction('view_dashboard');
+    }
+  }, []);
 
   const stats = [
     {

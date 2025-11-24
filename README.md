@@ -8,6 +8,14 @@ Automate your DeFi strategies on X Layer with minimal fees and maximum efficienc
 - **Real-Time Price Monitoring**: Instant price updates and on-chain event monitoring
 - **Secure Wallet Management**: OKX Wallet integration with secure strategy management
 - **Advanced Analytics**: Comprehensive trading analytics and performance metrics
+- **App Insights Dashboard**: Website analytics-inspired dashboard with:
+  - Real-time user activity tracking
+  - Feature usage statistics
+  - Conversion funnel analysis
+  - Session duration monitoring
+  - Device distribution analytics
+  - User retention metrics
+  - Popular trading pairs analysis
 
 ## Tech Stack
 
@@ -17,6 +25,8 @@ Automate your DeFi strategies on X Layer with minimal fees and maximum efficienc
 - Viem for blockchain interactions
 - Tailwind CSS for styling
 - TypeScript
+- Recharts for data visualization
+- Client-side analytics tracking system
 
 ## X Layer Integration
 
@@ -68,6 +78,20 @@ The app is configured for X Layer mainnet:
 - Private keys never stored
 - Secure transaction signing
 - Token approval management
+
+## App Insights
+
+The app includes a comprehensive analytics dashboard inspired by modern website analytics platforms. This feature provides:
+
+- **User Metrics**: Track total users, active users, sessions, and page views
+- **Feature Usage**: Monitor which features are most popular and how users interact with them
+- **Conversion Tracking**: Analyze the user journey from wallet connection to trade execution
+- **Activity Timeline**: View user activity patterns across different times of day
+- **Device Analytics**: Understand device distribution (desktop, mobile, tablet)
+- **Trading Insights**: Analyze popular trading pairs and volumes
+- **Retention Analysis**: Track user retention over time
+
+All analytics are collected client-side and stored locally in the browser for privacy.
 
 ## License
 

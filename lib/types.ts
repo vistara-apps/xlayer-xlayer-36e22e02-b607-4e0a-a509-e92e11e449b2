@@ -48,3 +48,42 @@ export interface TokenInfo {
   decimals: number;
   logoURI?: string;
 }
+
+export interface AppInsightMetrics {
+  totalUsers: number;
+  activeUsers: number;
+  totalSessions: number;
+  avgSessionDuration: number;
+  totalPageViews: number;
+  bounceRate: number;
+}
+
+export interface FeatureUsage {
+  feature: string;
+  views: number;
+  uniqueUsers: number;
+  avgTimeSpent: number;
+  conversionRate: number;
+}
+
+export interface ConversionFunnel {
+  stage: string;
+  users: number;
+  conversionRate: number;
+  dropoffRate: number;
+}
+
+export interface UserBehavior {
+  timestamp: number;
+  action: string;
+  page: string;
+  duration: number;
+}
+
+export interface TradingPairStats {
+  pair: string;
+  volume: number;
+  trades: number;
+  uniqueUsers: number;
+  avgTradeSize: number;
+}
